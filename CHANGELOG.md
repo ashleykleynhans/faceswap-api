@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.2.4] - 2026-11-30
+
+### Changed
+- Bump dependencies to latest: uvicorn 0.54.0 -> 0.55.0, httpx 0.28.1 -> 0.29.0
+
 ## [2.2.3] - 2026-11-23
 
 ### Changed
