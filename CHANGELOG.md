@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.2.5] - 2026-12-07
+
+### Changed
+- Bump dependencies to latest: fastapi 0.165.0 -> 0.165.2
+
 ## [2.2.4] - 2026-11-30
 
 ### Changed
