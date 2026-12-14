@@ -12,7 +12,7 @@ numpy>=2.5.5
 onnx==1.23.2
 onnxruntime>=1.32.0
 opencv-python>=5.1.0.95
-protobuf>=7.36.2
+protobuf>=7.37.0
 scikit-image>=0.26.0
 scipy>=1.18.1
 tb-nightly
