@@ -1,5 +1,5 @@
-fastapi>=0.165.2
-uvicorn[standard]>=0.55.0
+fastapi>=0.168.0
+uvicorn[standard]>=0.56.0
 pydantic>=2.14.4
 Pillow>=13.0.0
 PyYAML>=6.0.4
@@ -12,7 +12,7 @@ numpy>=2.5.5
 onnx==1.23.2
 onnxruntime>=1.32.0
 opencv-python>=5.1.0.95
-protobuf>=7.36.2
+protobuf>=7.37.0
 scikit-image>=0.26.0
 scipy>=1.18.1
 tb-nightly

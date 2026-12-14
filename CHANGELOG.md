@@ -1,5 +1,10 @@
 # Changelog
 
+## [2.2.6] - 2026-12-14
+
+### Changed
+- Bump dependencies to latest: fastapi 0.165.2 -> 0.168.0, uvicorn 0.55.0 -> 0.56.0, protobuf 7.36.2 -> 7.37.0
+
 ## [2.2.5] - 2026-12-07
 
 ### Changed
