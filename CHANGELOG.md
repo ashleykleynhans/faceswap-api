@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.7] - 2026-12-17
+
+### Changed
+- Port FaceFusion 3.10.0 `alphaface_256` weight fix: target embedding is no longer L2-normalized during identity blending
+- Require Python 3.12 or newer at startup (matching FaceFusion 3.10.0)
+- Pin `onnxruntime-gpu>=1.32.0` in Dockerfile (matching FaceFusion 3.10.0)
+
 ## [2.2.6] - 2026-12-14
 
 ### Changed

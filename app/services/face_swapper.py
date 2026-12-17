@@ -24,6 +24,20 @@ logger = logging.getLogger(__name__)
 FACE_SWAPPER_MODELS: Dict[str, object] = {}
 EMBEDDING_CONVERTERS: Dict[str, object] = {}
 
+# FaceFusion 3.10.0 balance_source_embedding: only these model families
+# L2-normalize the target embedding before identity blending. Ghost and
+# alphaface use the raw (unnormalized) target embedding.
+L2_NORM_TARGET_MODELS = {
+    "hififace_unofficial_256",
+    "hyperswap_1a_256",
+    "hyperswap_1b_256",
+    "hyperswap_1c_256",
+    "inswapper_128",
+    "inswapper_128_fp16",
+    "simswap_256",
+    "simswap_unofficial_512",
+}
+
 WARP_TEMPLATES = {
     "arcface_112_v1": np.array([
         [0.35473214, 0.45658929], [0.64526786, 0.45658929],
@@ -261,7 +275,8 @@ def _balance_embedding(
     """FaceFusion: interpolate source/target identities.
 
     For hififace, hyperswap, inswapper, simswap: target is L2-normalized.
-    For ghost: target is NOT L2-normalized (raw embedding used as-is).
+    For ghost and alphaface: target is NOT L2-normalized (raw embedding
+    used as-is).
     """
     w = np.interp(weight, [0, 1], [0.35, -0.35]).astype(np.float32)
     tgt = tgt_emb.reshape((1, -1))
@@ -357,8 +372,8 @@ def swap_face_enhanced(
     aimg_resized = cv2.resize(aimg, native_size)
     target_blob = _prepare_crop_frame(aimg_resized, mean, std)
 
-    # Ghost models use raw (unnormalized) target embedding for balancing
-    l2_norm = not model_name.startswith("ghost_")
+    # Ghost and alphaface models use raw (unnormalized) target embedding
+    l2_norm = model_name in L2_NORM_TARGET_MODELS
 
     # --- Source: depends on model family ---
     if source_type == "embedding_projected":

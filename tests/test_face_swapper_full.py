@@ -190,6 +190,64 @@ class TestCreateBoxMask:
 # ONNX/cv2-dependent tests
 # ---------------------------------------------------------------------------
 
+class TestTargetEmbeddingNormalization:
+    """FaceFusion 3.10.0: alphaface/ghost keep the raw target embedding."""
+
+    def test_l2_norm_model_set(self):
+        from app.services.face_swapper import L2_NORM_TARGET_MODELS
+        assert "alphaface_256" not in L2_NORM_TARGET_MODELS
+        for ghost in ("ghost_1_256", "ghost_2_256", "ghost_3_256"):
+            assert ghost not in L2_NORM_TARGET_MODELS
+        for name in (
+            "hififace_unofficial_256",
+            "hyperswap_1a_256", "hyperswap_1b_256", "hyperswap_1c_256",
+            "inswapper_128", "inswapper_128_fp16",
+            "simswap_256", "simswap_unofficial_512",
+        ):
+            assert name in L2_NORM_TARGET_MODELS
+
+    def _swap_source_input(self, model_name, mock_faces, temp_onnx):
+        from app.services.face_swapper import swap_face_enhanced, _SwapperModel
+        m = _SwapperModel(temp_onnx)
+        fake_sess = sys.modules["onnxruntime"].InferenceSession.return_value
+        fake_sess.run.reset_mock()
+        frame = np.zeros((300, 300, 3), dtype=np.uint8)
+        swap_face_enhanced(
+            mock_faces[0], mock_faces[1], frame, m,
+            model_name, (256, 256), weight=1.0,
+        )
+        fd = fake_sess.run.call_args[0][1]
+        return next(v for v in fd.values() if np.ndim(v) == 2)
+
+    def test_alphaface_uses_raw_target_embedding(self, mock_faces, temp_onnx):
+        from app.services.face_swapper import _balance_embedding
+        src, tgt = mock_faces
+        result = self._swap_source_input(
+            "alphaface_256", mock_faces, temp_onnx,
+        )
+        expected = _balance_embedding(
+            src.embedding.reshape(1, -1), tgt.embedding, 1.0,
+            l2_norm_target=False,
+        )
+        np.testing.assert_allclose(result, expected, rtol=1e-5, atol=1e-5)
+
+    def test_inswapper_uses_normalized_target_embedding(
+        self, mock_faces, temp_onnx,
+    ):
+        src, tgt = mock_faces
+        result = self._swap_source_input(
+            "inswapper_128", mock_faces, temp_onnx,
+        )
+        src_proj = (
+            np.dot(src.embedding.reshape(1, -1), np.eye(512, dtype=np.float32))
+            / np.linalg.norm(src.embedding)
+        )
+        w = np.interp(1.0, [0, 1], [0.35, -0.35]).astype(np.float32)
+        tgt_normed = tgt.embedding / np.linalg.norm(tgt.embedding)
+        expected = src_proj * (1 - w) + tgt_normed.reshape(1, -1) * w
+        np.testing.assert_allclose(result, expected, rtol=1e-5, atol=1e-5)
+
+
 class TestSwapperModel:
     def test_create(self, temp_onnx):
         from app.services.face_swapper import _SwapperModel

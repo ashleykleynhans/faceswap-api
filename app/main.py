@@ -27,6 +27,7 @@ from app.config import (
     CODEFORMER_CODE_DIR,
     DEFAULT_HOST,
     DEFAULT_PORT,
+    check_python_version,
     init_logging,
 )
 
@@ -116,6 +117,7 @@ async def _process_job(job_id: str, input_data: dict) -> dict:
 async def lifespan(app: FastAPI):
     """Startup and shutdown lifecycle for the FastAPI application."""
     # --- Startup ---
+    check_python_version()
     init_logging()
     logger.info("Starting FaceSwap API...")
 
@@ -185,7 +187,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="FaceSwap API",
-    version="2.2.6",
+    version="2.2.7",
     description="GPU-accelerated face swapping API with 14 models, "
     "CodeFormer restoration, and VRAM-safe serial queue processing.",
     docs_url="/docs",

@@ -82,6 +82,8 @@ cd faceswap-api
 
 ### Install the required Python dependencies
 
+Python 3.12 or newer is required.
+
 #### Linux
 
 ```

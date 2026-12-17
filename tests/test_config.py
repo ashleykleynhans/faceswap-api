@@ -5,7 +5,21 @@ import sys
 import logging
 from unittest import mock
 
+import pytest
+
 from app import config
+
+
+class TestPythonVersionCheck:
+    """Tests for the minimum Python version check."""
+
+    def test_current_python_passes(self):
+        config.check_python_version()
+
+    def test_old_python_raises(self):
+        with mock.patch.object(sys, "version_info", (3, 11, 0)):
+            with pytest.raises(RuntimeError, match="Python 3.12 or newer"):
+                config.check_python_version()
 
 
 class TestConfigPaths:

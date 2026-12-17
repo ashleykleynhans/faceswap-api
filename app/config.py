@@ -20,6 +20,9 @@ TMP_PATH = "/tmp/inswapper"
 # Default face swap model (insightface ModelRouter legacy path)
 LEGACY_MODEL_PATH = str(CHECKPOINTS_DIR / "face_swapper" / "inswapper_128.onnx")
 
+# Minimum supported Python version (matching FaceFusion 3.10.0)
+MIN_PYTHON_VERSION = (3, 12)
+
 # ---------------------------------------------------------------------------
 # Default parameter values
 # ---------------------------------------------------------------------------
@@ -52,6 +55,21 @@ DEFAULTS = {
     "face_selector_age_start": None,
     "face_selector_age_end": None,
 }
+
+
+def check_python_version() -> None:
+    """Verify the running Python version meets the minimum requirement.
+
+    Raises:
+        RuntimeError: If Python is older than 3.12.
+    """
+    if tuple(sys.version_info[:2]) < MIN_PYTHON_VERSION:
+        required = ".".join(str(part) for part in MIN_PYTHON_VERSION)
+        current = f"{sys.version_info[0]}.{sys.version_info[1]}"
+        raise RuntimeError(
+            f"Python {required} or newer is required, found {current}"
+        )
+
 
 # ---------------------------------------------------------------------------
 # Logging
