@@ -12,25 +12,22 @@ RUN apt-get update && apt-get upgrade -y && \
 
 WORKDIR /app
 
-# Install PyTorch with CUDA 13.2 support
-ARG INDEX_URL="https://download.pytorch.org/whl/cu132"
-ARG TORCH_VERSION="2.16.0+cu132"
-RUN pip3 install --no-cache-dir --break-system-packages torch==${TORCH_VERSION} torchvision torchaudio --index-url ${INDEX_URL}
+# Install uv pinned to a release older than the 3-day dependency cooldown
+ARG UV_VERSION="0.13.15"
+RUN pip3 install --no-cache-dir --break-system-packages "uv==${UV_VERSION}"
 
-# Install Python dependencies (cached layer)
-COPY requirements.txt .
-RUN pip3 install --no-cache-dir --break-system-packages -r requirements.txt && \
-    pip3 uninstall --break-system-packages -y onnxruntime && \
-    pip3 install --break-system-packages --no-cache-dir "onnxruntime-gpu>=1.32.0"
+# Install Python dependencies from uv.lock (includes CUDA PyTorch wheels on Linux)
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-cache
+ENV PATH="/app/.venv/bin:${PATH}"
 
 # Clone CodeFormer first (download script places weights under CodeFormer/CodeFormer/weights/)
 RUN git lfs install && \
     git clone https://huggingface.co/spaces/sczhou/CodeFormer
 
-# Download all models (cached layer — only re-runs when download script changes)
+# Download all models (cached layer - only re-runs when download script changes)
 COPY scripts/download_models.py /tmp/
-RUN pip3 install --no-cache-dir --break-system-packages tqdm requests && \
-    python3 /tmp/download_models.py /app && \
+RUN python3 /tmp/download_models.py /app && \
     rm /tmp/download_models.py
 
 # Copy application code

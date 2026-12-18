@@ -65,8 +65,9 @@ or rights. The author assumes no liability for any misuse.
 │   └── test_coverage_gaps.py           # Edge case coverage
 ├── examples/
 │   └── face_swap.py                # Async + sync client examples
-├── Dockerfile                      # CUDA 12.6.3, onnxruntime-gpu, uvicorn
-├── requirements.txt
+├── Dockerfile                      # CUDA 13.2.1, uv, onnxruntime-gpu, uvicorn
+├── pyproject.toml
+├── uv.lock
 ├── pytest.ini
 └── .coveragerc
 ```
@@ -82,46 +83,36 @@ cd faceswap-api
 
 ### Install the required Python dependencies
 
-Python 3.12 or newer is required.
+Python 3.12 or newer and [uv](https://docs.astral.sh/uv/) are required.
+The lockfile enforces a 3-day minimum dependency age.
 
 #### Linux
 
 ```
 apt update && apt -y install git-lfs
-python3 -m venv .venv
-source .venv/bin/activate
-pip3 install -r requirements.txt
+uv sync
 ```
 
 #### Mac
 
 ```
 brew install git-lfs
-python3 -m venv .venv
-source .venv/bin/activate
-pip3 install -r requirements.txt
+uv sync
 ```
 
 #### Windows
 
 ```
-python3 -m venv .venv
-.venv\Scripts\activate
-pip3 install -r requirements.txt
+uv sync
 ```
 
 #### Runpod
 
-For Runpod GPU pods, install PyTorch with CUDA 12.6 support before
-installing the other dependencies:
+uv resolves the locked PyTorch CUDA 13.2 wheels automatically on Linux:
 
-```bash
+```
 apt update && apt -y install git-lfs
-python3 -m venv .venv
-source .venv/bin/activate
-pip3 install torch==2.13.0+cu126 torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126
-pip3 install onnxruntime-gpu
-pip3 install -r requirements.txt
+uv sync
 ```
 
 ## Download Models
@@ -147,8 +138,7 @@ restoration weights (~5.3 GB total).  **Clone CodeFormer first**, as the
 script places weights under the CodeFormer directory tree.
 
 ```bash
-pip3 install tqdm requests
-python3 scripts/download_models.py
+uv run python scripts/download_models.py
 ```
 
 This places files under:
@@ -163,7 +153,7 @@ Already-downloaded files are skipped on re-run (checked by file size).
 Start the server and check the health endpoint lists models as available:
 
 ```bash
-python3 app/main.py
+uv run python app/main.py
 curl http://localhost:8090/
 ```
 
@@ -179,13 +169,13 @@ enabled by default (`background_enhance: true`).
 ### Start the server
 
 ```bash
-python3 app/main.py -H 0.0.0.0 -p 8090
+uv run python app/main.py -H 0.0.0.0 -p 8090
 ```
 
 Or with uvicorn directly:
 
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port 8090
+uv run uvicorn app.main:app --host 0.0.0.0 --port 8090
 ```
 
 ### API Endpoints

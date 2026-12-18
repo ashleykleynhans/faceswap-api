@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.9] - 2026-12-18
+
+### Changed
+- Migrate dependency management from pip and `requirements.txt` to uv with `pyproject.toml` and `uv.lock`
+- Enforce a 3-day minimum dependency age with `exclude-newer = "3 days"` and Dependabot cooldown
+- Roll back dependencies newer than 3 days: fastapi 0.168.3 -> 0.168.1, uvicorn 0.58.0 -> 0.57.0, torch 2.16.0 -> 2.15.0, tqdm 4.70.2 -> 4.70.1, python-multipart 0.0.36 -> 0.0.34
+- Resolve PyTorch CUDA 13.2 wheels from `uv.lock` and remove `TORCH_VERSION`/`INDEX_URL` Docker build args
+
 ## [2.2.8] - 2026-12-18
 
 ### Changed

@@ -1,0 +1,57 @@
+[project]
+name = "faceswap-api"
+version = "2.2.9"
+description = "GPU-accelerated face swapping API with 14 models, CodeFormer restoration, and VRAM-safe serial queue"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.168.1",
+    "uvicorn[standard]>=0.57.0",
+    "pydantic>=2.14.4",
+    "Pillow>=13.0.0",
+    "PyYAML>=6.0.5",
+    "addict>=2.4.0",
+    "future>=1.0.0",
+    "insightface>=2.2",
+    "lmdb>=3.0.0",
+    "lpips>=0.1.4",
+    "numpy>=2.5.5",
+    "onnx==1.23.2",
+    "onnxruntime>=1.32.0 ; sys_platform != 'linux'",
+    "onnxruntime-gpu>=1.32.0 ; sys_platform == 'linux'",
+    "opencv-python>=5.1.0.95",
+    "protobuf>=7.37.0",
+    "requests>=2.34.2",
+    "scikit-image>=0.26.0",
+    "scipy>=1.18.1",
+    "tb-nightly",
+    "torch>=2.15.0",
+    "torchaudio>=2.11.1",
+    "torchvision>=0.29.2",
+    "tqdm>=4.70.1",
+    "yapf>=0.43.0",
+    "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "pytest-mock>=3.17.0",
+    "httpx>=0.29.0",
+    "rich>=15.0.0",
+]
+
+[tool.uv]
+package = false
+exclude-newer = "3 days"
+exclude-dependencies = [
+    { package = { name = "insightface" }, dependencies = ["onnxruntime"] },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cu132", marker = "sys_platform == 'linux'" }]
+torchaudio = [{ index = "pytorch-cu132", marker = "sys_platform == 'linux'" }]
