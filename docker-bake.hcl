@@ -11,7 +11,7 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "2.2.7"
+    default = "2.2.8"
 }
 
 variable "CU_VERSION" {
@@ -23,7 +23,7 @@ variable "CUDA_VERSION" {
 }
 
 variable "TORCH_VERSION" {
-    default = "2.15.0"
+    default = "2.16.0"
 }
 
 target "default" {

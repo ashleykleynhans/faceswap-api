@@ -14,7 +14,7 @@ WORKDIR /app
 
 # Install PyTorch with CUDA 13.2 support
 ARG INDEX_URL="https://download.pytorch.org/whl/cu132"
-ARG TORCH_VERSION="2.15.0+cu132"
+ARG TORCH_VERSION="2.16.0+cu132"
 RUN pip3 install --no-cache-dir --break-system-packages torch==${TORCH_VERSION} torchvision torchaudio --index-url ${INDEX_URL}
 
 # Install Python dependencies (cached layer)

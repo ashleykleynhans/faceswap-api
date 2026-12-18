@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.2.8] - 2026-12-18
+
+### Changed
+- Bump dependencies to latest: fastapi 0.168.0 -> 0.168.3, uvicorn 0.56.0 -> 0.58.0, PyYAML 6.0.4 -> 6.0.5, insightface 2.1 -> 2.2, python-multipart 0.0.34 -> 0.0.36, tqdm 4.70.1 -> 4.70.2, torch 2.15.0 -> 2.16.0
+- Bump PyTorch CUDA wheel from 2.15.0+cu132 to 2.16.0+cu132
+
 ## [2.2.7] - 2026-12-17
 
 ### Changed
