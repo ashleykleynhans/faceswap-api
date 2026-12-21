@@ -13,7 +13,7 @@ RUN apt-get update && apt-get upgrade -y && \
 WORKDIR /app
 
 # Install uv pinned to a release older than the 3-day dependency cooldown
-ARG UV_VERSION="0.13.15"
+ARG UV_VERSION="0.14.0"
 RUN pip3 install --no-cache-dir --break-system-packages "uv==${UV_VERSION}"
 
 # Install Python dependencies from uv.lock (includes CUDA PyTorch wheels on Linux)

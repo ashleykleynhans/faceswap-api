@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.2.10] - 2026-12-21
+
+### Changed
+- Bump dependencies to latest: fastapi 0.168.1 -> 0.168.3, uvicorn 0.57.0 -> 0.58.0, torch 2.15.0 -> 2.16.0, tqdm 4.70.1 -> 4.70.2, python-multipart 0.0.34 -> 0.0.36, filelock 4.6.1 -> 4.6.2, markdown-it-py 4.3.0 -> 4.4.0, opentelemetry-api 1.46.1 -> 1.46.2, platformdirs 4.15.1 -> 4.16.0
+- Bump NVIDIA CUDA runtime wheels (cublas 13.4.1.3 -> 13.4.3.11, cudnn 9.26.0.51 -> 9.28.1.4, cusparselt 0.8.1 -> 0.8.1.post1, nccl 2.30.7 -> 2.32.3, nvshmem 3.7.2 -> 3.8.0)
+- Bump synced PyTorch CUDA wheels from 2.15.0+cu132 to 2.16.0+cu132
+- Bump uv from 0.13.15 to 0.14.0
+
 ## [2.2.9] - 2026-12-18
 
 ### Changed

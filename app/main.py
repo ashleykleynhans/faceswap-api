@@ -187,7 +187,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="FaceSwap API",
-    version="2.2.9",
+    version="2.2.10",
     description="GPU-accelerated face swapping API with 14 models, "
     "CodeFormer restoration, and VRAM-safe serial queue processing.",
     docs_url="/docs",

@@ -1,11 +1,11 @@
 [project]
 name = "faceswap-api"
-version = "2.2.9"
+version = "2.2.10"
 description = "GPU-accelerated face swapping API with 14 models, CodeFormer restoration, and VRAM-safe serial queue"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi>=0.168.1",
-    "uvicorn[standard]>=0.57.0",
+    "fastapi>=0.168.3",
+    "uvicorn[standard]>=0.58.0",
     "pydantic>=2.14.4",
     "Pillow>=13.0.0",
     "PyYAML>=6.0.5",
@@ -24,13 +24,13 @@ dependencies = [
     "scikit-image>=0.26.0",
     "scipy>=1.18.1",
     "tb-nightly",
-    "torch>=2.15.0",
+    "torch>=2.16.0",
     "torchaudio>=2.11.1",
     "torchvision>=0.29.2",
-    "tqdm>=4.70.1",
+    "tqdm>=4.70.2",
     "yapf>=0.43.0",
     "python-dotenv>=1.2.4",
-    "python-multipart>=0.0.34",
+    "python-multipart>=0.0.36",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "pytest-cov>=7.1.0",
