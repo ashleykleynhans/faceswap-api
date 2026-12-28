@@ -1,4 +1,4 @@
-ARG CUDA_VERSION="13.2.1"
+ARG CUDA_VERSION="13.4.3"
 
 FROM nvidia/cuda:${CUDA_VERSION}-cudnn-devel-ubuntu24.04
 

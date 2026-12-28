@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.11] - 2026-12-28
+
+### Changed
+- Bump dependencies to latest: fastapi 0.168.3 -> 0.168.4, onnx 1.23.2 -> 1.24.0, protobuf 7.37.0 -> 7.37.1, python-multipart 0.0.36 -> 0.0.37, filelock 4.6.2 -> 4.7.0, starlette 1.10.0 -> 1.11.2, imageio 2.38.2 -> 2.39.0, markdown 3.11.4 -> 3.11.5, pygments 2.21.0 -> 2.21.1, cuda-pathfinder 1.10.0 -> 1.10.2
+- Bump CUDA from 13.2.1 to 13.4.3 and PyTorch CUDA wheel from 2.16.0+cu132 to 2.16.0+cu134
+- Adopt GitHub Actions workflow dependency lockfiles (`.github/workflows/actions.lock`), pin actions to full semver tags, and add a `verify-lockfile` workflow (`github/gh-actions-lock@verify/v0.5.1`)
+
 ## [2.2.10] - 2026-12-21
 
 ### Changed

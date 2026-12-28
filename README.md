@@ -65,7 +65,7 @@ or rights. The author assumes no liability for any misuse.
 │   └── test_coverage_gaps.py           # Edge case coverage
 ├── examples/
 │   └── face_swap.py                # Async + sync client examples
-├── Dockerfile                      # CUDA 13.2.1, uv, onnxruntime-gpu, uvicorn
+├── Dockerfile                      # CUDA 13.4.3, uv, onnxruntime-gpu, uvicorn
 ├── pyproject.toml
 ├── uv.lock
 ├── pytest.ini
@@ -108,7 +108,7 @@ uv sync
 
 #### Runpod
 
-uv resolves the locked PyTorch CUDA 13.2 wheels automatically on Linux:
+uv resolves the locked PyTorch CUDA 13.4 wheels automatically on Linux:
 
 ```
 apt update && apt -y install git-lfs

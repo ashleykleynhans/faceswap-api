@@ -11,11 +11,11 @@ variable "APP" {
 }
 
 variable "RELEASE" {
-    default = "2.2.10"
+    default = "2.2.11"
 }
 
 variable "CUDA_VERSION" {
-    default = "13.2.1"
+    default = "13.4.3"
 }
 
 target "default" {
